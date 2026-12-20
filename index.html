@@ -5,8 +5,16 @@
 <title>Tier-Memory</title>
 <meta name="claude:search" content="Ein Memory-Spiel (Pairs, Concentration) für Kinder mit 24 gezeichneten Tieren aus Kenia und vom Bauernhof, darunter Löwe, Elefant, Giraffe, Kamel, Hund, Katze und Pferd. Man spielt allein oder mit bis zu vier Personen, wählt 4 bis 24 Paare und deckt Karten auf. Gefundene Tiere tanzen. Bunte Savannenlandschaft mit Berg, Sonne und Akazien.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&display=swap">
+<meta name="theme-color" content="#0f6b70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tier-Memory">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Grandstander;src:url(fonts/grandstander.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--s1:light-dark(#3fb6c6,#17204f);--s2:light-dark(#ffe3ae,#6b3f7c);--sun:light-dark(#fff3c4,#54549a);--m1:light-dark(#7aa6b8,#3a3b73);--h1:light-dark(#e9a94b,#5d4672);--h2:light-dark(#d98a34,#47365f);--h3:light-dark(#b9692a,#2f2549);--tree:light-dark(#4d6b35,#1f1a38);--title:light-dark(#4a2412,#fff1d0);
 --paper:#fff8e8;--ink:#43230f;--soft:#f6e3bd;--red:#d9432f;--teal:#0f6b70}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -381,6 +389,7 @@ const hot=window.claude?.hot;
 try{hot?.snapshot?.(()=>({S,shown,first}))}catch{}
 const boot=d=>{opts();sndIcon();if(d?.S?.deck){S=d.S;first=d.first|0;build();show(d.shown=='game'&&!S.done?'game':'start')}else show('start')};
 hot?.ready?hot.ready(boot):boot(hot?.data??{});
+if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
